@@ -3,6 +3,7 @@ import { CommonModule } from "@angular/common";
 import { Router } from "@angular/router";
 import { StudentService } from "../../services/student.service";
 import { Student } from "../../models/student.model";
+import { AuthService } from "../../services/auth.service";
 
 @Component({
   selector: "app-students-list",
@@ -14,7 +15,11 @@ import { Student } from "../../models/student.model";
 export class StudentsListComponent implements OnInit {
   students: Student[] = [];
 
-  constructor(private service: StudentService, private router: Router) {}
+  constructor(
+    private service: StudentService,
+    private router: Router,
+    private authService: AuthService
+  ) { }
 
   ngOnInit(): void {
     this.loadStudents();
@@ -36,5 +41,10 @@ export class StudentsListComponent implements OnInit {
 
   addStudent(): void {
     this.router.navigate(["/add"]);
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.router.navigate(["/login"]);
   }
 }
